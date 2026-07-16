@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Chocolate market — шоколад и корзина">
+  <defs>
+    <linearGradient id="cm-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE9A8"/>
+      <stop offset="45%" stop-color="#E0B04A"/>
+      <stop offset="100%" stop-color="#9A6B18"/>
+    </linearGradient>
+    <linearGradient id="cm-face" x1="18%" y1="8%" x2="85%" y2="92%">
+      <stop offset="0%" stop-color="#7A4A28"/>
+      <stop offset="48%" stop-color="#3E2414"/>
+      <stop offset="100%" stop-color="#1A0E07"/>
+    </linearGradient>
+    <radialGradient id="cm-glow" cx="30%" cy="26%" r="70%">
+      <stop offset="0%" stop-color="#C47A3A" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1A0E07" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cm-choc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#D8924E"/>
+      <stop offset="40%" stop-color="#9A5528"/>
+      <stop offset="100%" stop-color="#4A2410"/>
+    </linearGradient>
+    <linearGradient id="cm-cart" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFF3C8"/>
+      <stop offset="100%" stop-color="#D4A03A"/>
+    </linearGradient>
+    <filter id="cm-sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#0a0502" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <!-- Round badge -->
+  <circle cx="100" cy="100" r="98" fill="url(#cm-rim)"/>
+  <circle cx="100" cy="100" r="88" fill="url(#cm-face)"/>
+  <circle cx="100" cy="100" r="88" fill="url(#cm-glow)"/>
+  <circle cx="100" cy="100" r="81.5" fill="none" stroke="#E0B04A" stroke-width="2" opacity="0.6"/>
+  <circle cx="100" cy="100" r="76" fill="none" stroke="#FFE9A8" stroke-width="0.9" opacity="0.22"/>
+
+  <!-- Shopping basket -->
+  <g filter="url(#cm-sh)">
+    <path d="M54 96 L64 144 C66 153 74 159 83 159 H117 C126 159 134 153 136 144 L146 96 Z"
+          fill="url(#cm-cart)" stroke="#9A6B18" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M67 112 H133 M65 126 H135 M70 140 H130" stroke="#B8892E" stroke-width="1.25" opacity="0.48" fill="none"/>
+    <path d="M80 100 V155 M100 100 V157 M120 100 V155" stroke="#B8892E" stroke-width="1" opacity="0.3" fill="none"/>
+    <path d="M68 96 C68 68 132 68 132 96" fill="none" stroke="url(#cm-cart)" stroke-width="8.5" stroke-linecap="round"/>
+    <path d="M68 96 C68 68 132 68 132 96" fill="none" stroke="#9A6B18" stroke-width="1.3" stroke-linecap="round" opacity="0.4"/>
+  </g>
+
+  <!-- Chocolate bar -->
+  <g filter="url(#cm-sh)">
+    <rect x="75" y="50" width="50" height="44" rx="5" fill="url(#cm-choc)" stroke="#2E1608" stroke-width="1.2"/>
+    <line x1="91.5" y1="52" x2="91.5" y2="92" stroke="#2E1608" stroke-width="1.5" opacity="0.78"/>
+    <line x1="108.5" y1="52" x2="108.5" y2="92" stroke="#2E1608" stroke-width="1.5" opacity="0.78"/>
+    <line x1="77" y1="67" x2="123" y2="67" stroke="#2E1608" stroke-width="1.5" opacity="0.78"/>
+    <line x1="77" y1="81" x2="123" y2="81" stroke="#2E1608" stroke-width="1.2" opacity="0.42"/>
+    <rect x="79" y="53" width="17" height="7" rx="2.5" fill="#F0C090" opacity="0.4"/>
+  </g>
+
+  <circle cx="152" cy="56" r="3.4" fill="#FFE9A8" opacity="0.92"/>
+  <circle cx="160" cy="68" r="1.9" fill="#FFE9A8" opacity="0.55"/>
+</svg>

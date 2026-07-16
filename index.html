@@ -1,0 +1,1310 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chocolate market · Фаррухжон — учёт и касса</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="loginScreen" class="login-screen">
+    <!-- Header: круглый графический логотип (шоколад + корзина), без фото -->
+    <header class="site-header login-header" role="banner">
+      <div class="site-header-inner">
+        <span class="app-logo app-logo--lg" aria-hidden="true">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Chocolate market">
+            <defs>
+              <linearGradient id="lh-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFE9A8"/><stop offset="45%" stop-color="#E0B04A"/><stop offset="100%" stop-color="#9A6B18"/>
+              </linearGradient>
+              <linearGradient id="lh-face" x1="18%" y1="8%" x2="85%" y2="92%">
+                <stop offset="0%" stop-color="#7A4A28"/><stop offset="48%" stop-color="#3E2414"/><stop offset="100%" stop-color="#1A0E07"/>
+              </linearGradient>
+              <radialGradient id="lh-glow" cx="30%" cy="26%" r="70%">
+                <stop offset="0%" stop-color="#C47A3A" stop-opacity="0.55"/><stop offset="100%" stop-color="#1A0E07" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="lh-choc" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#D8924E"/><stop offset="40%" stop-color="#9A5528"/><stop offset="100%" stop-color="#4A2410"/>
+              </linearGradient>
+              <linearGradient id="lh-cart" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFF3C8"/><stop offset="100%" stop-color="#D4A03A"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="98" fill="url(#lh-rim)"/>
+            <circle cx="100" cy="100" r="88" fill="url(#lh-face)"/>
+            <circle cx="100" cy="100" r="88" fill="url(#lh-glow)"/>
+            <circle cx="100" cy="100" r="81.5" fill="none" stroke="#E0B04A" stroke-width="2" opacity="0.6"/>
+            <path d="M54 96 L64 144 C66 153 74 159 83 159 H117 C126 159 134 153 136 144 L146 96 Z" fill="url(#lh-cart)" stroke="#9A6B18" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M67 112 H133 M65 126 H135 M70 140 H130" stroke="#B8892E" stroke-width="1.2" opacity="0.45" fill="none"/>
+            <path d="M68 96 C68 68 132 68 132 96" fill="none" stroke="url(#lh-cart)" stroke-width="8" stroke-linecap="round"/>
+            <rect x="75" y="50" width="50" height="44" rx="5" fill="url(#lh-choc)" stroke="#2E1608" stroke-width="1.2"/>
+            <line x1="91.5" y1="52" x2="91.5" y2="92" stroke="#2E1608" stroke-width="1.5" opacity="0.75"/>
+            <line x1="108.5" y1="52" x2="108.5" y2="92" stroke="#2E1608" stroke-width="1.5" opacity="0.75"/>
+            <line x1="77" y1="67" x2="123" y2="67" stroke="#2E1608" stroke-width="1.5" opacity="0.75"/>
+            <rect x="79" y="53" width="17" height="7" rx="2.5" fill="#F0C090" opacity="0.4"/>
+          </svg>
+        </span>
+        <div class="site-header-text">
+          <div class="site-header-title">
+            Chocolate market
+            <span class="brand-owner">Фаррухжон</span>
+          </div>
+          <div class="site-header-sub">Учёт · Покупки · Продажи · Склад</div>
+        </div>
+      </div>
+    </header>
+
+    <div class="login-card">
+      <div class="login-brand">
+        <span class="app-logo app-logo--xl" aria-hidden="true">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lc-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFE9A8"/><stop offset="45%" stop-color="#E0B04A"/><stop offset="100%" stop-color="#9A6B18"/>
+              </linearGradient>
+              <linearGradient id="lc-face" x1="18%" y1="8%" x2="85%" y2="92%">
+                <stop offset="0%" stop-color="#7A4A28"/><stop offset="48%" stop-color="#3E2414"/><stop offset="100%" stop-color="#1A0E07"/>
+              </linearGradient>
+              <radialGradient id="lc-glow" cx="30%" cy="26%" r="70%">
+                <stop offset="0%" stop-color="#C47A3A" stop-opacity="0.55"/><stop offset="100%" stop-color="#1A0E07" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="lc-choc" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#D8924E"/><stop offset="40%" stop-color="#9A5528"/><stop offset="100%" stop-color="#4A2410"/>
+              </linearGradient>
+              <linearGradient id="lc-cart" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFF3C8"/><stop offset="100%" stop-color="#D4A03A"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="98" fill="url(#lc-rim)"/>
+            <circle cx="100" cy="100" r="88" fill="url(#lc-face)"/>
+            <circle cx="100" cy="100" r="88" fill="url(#lc-glow)"/>
+            <circle cx="100" cy="100" r="81.5" fill="none" stroke="#E0B04A" stroke-width="2" opacity="0.6"/>
+            <path d="M54 96 L64 144 C66 153 74 159 83 159 H117 C126 159 134 153 136 144 L146 96 Z" fill="url(#lc-cart)" stroke="#9A6B18" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M67 112 H133 M65 126 H135 M70 140 H130" stroke="#B8892E" stroke-width="1.2" opacity="0.45" fill="none"/>
+            <path d="M68 96 C68 68 132 68 132 96" fill="none" stroke="url(#lc-cart)" stroke-width="8" stroke-linecap="round"/>
+            <rect x="75" y="50" width="50" height="44" rx="5" fill="url(#lc-choc)" stroke="#2E1608" stroke-width="1.2"/>
+            <line x1="91.5" y1="52" x2="91.5" y2="92" stroke="#2E1608" stroke-width="1.5" opacity="0.75"/>
+            <line x1="108.5" y1="52" x2="108.5" y2="92" stroke="#2E1608" stroke-width="1.5" opacity="0.75"/>
+            <line x1="77" y1="67" x2="123" y2="67" stroke="#2E1608" stroke-width="1.5" opacity="0.75"/>
+            <rect x="79" y="53" width="17" height="7" rx="2.5" fill="#F0C090" opacity="0.4"/>
+          </svg>
+        </span>
+        <h1 id="loginStoreName">Chocolate market</h1>
+        <p class="brand-owner brand-owner--login">Фаррухжон</p>
+        <p class="muted">Вход в систему</p>
+      </div>
+      <form id="loginForm">
+        <label>Пользователь
+          <select id="loginUser"></select>
+        </label>
+        <label>Пароль
+          <input type="password" id="loginPass" placeholder="Пароль" autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Войти</button>
+        <p class="login-hint muted">
+          По умолчанию: <strong>Владелец</strong> / пароль <code>admin</code><br />
+          Продавец / пароль <code>seller</code>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <div class="app" id="appShell" hidden>
+    <!-- Top Header: круглый логотип Chocolate market -->
+    <header class="site-header app-top-header" role="banner">
+      <div class="site-header-inner">
+        <span class="app-logo app-logo--md" aria-hidden="true">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="ah-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFE9A8"/><stop offset="45%" stop-color="#E0B04A"/><stop offset="100%" stop-color="#9A6B18"/>
+              </linearGradient>
+              <linearGradient id="ah-face" x1="18%" y1="8%" x2="85%" y2="92%">
+                <stop offset="0%" stop-color="#7A4A28"/><stop offset="48%" stop-color="#3E2414"/><stop offset="100%" stop-color="#1A0E07"/>
+              </linearGradient>
+              <radialGradient id="ah-glow" cx="30%" cy="26%" r="70%">
+                <stop offset="0%" stop-color="#C47A3A" stop-opacity="0.55"/><stop offset="100%" stop-color="#1A0E07" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="ah-choc" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#D8924E"/><stop offset="40%" stop-color="#9A5528"/><stop offset="100%" stop-color="#4A2410"/>
+              </linearGradient>
+              <linearGradient id="ah-cart" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFF3C8"/><stop offset="100%" stop-color="#D4A03A"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="98" fill="url(#ah-rim)"/>
+            <circle cx="100" cy="100" r="88" fill="url(#ah-face)"/>
+            <circle cx="100" cy="100" r="88" fill="url(#ah-glow)"/>
+            <circle cx="100" cy="100" r="81.5" fill="none" stroke="#E0B04A" stroke-width="2" opacity="0.6"/>
+            <path d="M54 96 L64 144 C66 153 74 159 83 159 H117 C126 159 134 153 136 144 L146 96 Z" fill="url(#ah-cart)" stroke="#9A6B18" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M67 112 H133 M65 126 H135 M70 140 H130" stroke="#B8892E" stroke-width="1.2" opacity="0.45" fill="none"/>
+            <path d="M68 96 C68 68 132 68 132 96" fill="none" stroke="url(#ah-cart)" stroke-width="8" stroke-linecap="round"/>
+            <rect x="75" y="50" width="50" height="44" rx="5" fill="url(#ah-choc)" stroke="#2E1608" stroke-width="1.2"/>
+            <line x1="91.5" y1="52" x2="91.5" y2="92" stroke="#2E1608" stroke-width="1.5" opacity="0.75"/>
+            <line x1="108.5" y1="52" x2="108.5" y2="92" stroke="#2E1608" stroke-width="1.5" opacity="0.75"/>
+            <line x1="77" y1="67" x2="123" y2="67" stroke="#2E1608" stroke-width="1.5" opacity="0.75"/>
+            <rect x="79" y="53" width="17" height="7" rx="2.5" fill="#F0C090" opacity="0.4"/>
+          </svg>
+        </span>
+        <div class="site-header-text">
+          <div class="site-header-title" id="headerStoreName">
+            Chocolate market
+            <span class="brand-owner">Фаррухжон</span>
+          </div>
+          <div class="site-header-sub">POS · Учёт и касса</div>
+        </div>
+      </div>
+      <div class="site-header-right">
+        <span class="header-user" id="headerUserBadge">—</span>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="app-logo app-logo--sm" aria-hidden="true">
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sb-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFE9A8"/><stop offset="45%" stop-color="#E0B04A"/><stop offset="100%" stop-color="#9A6B18"/>
+              </linearGradient>
+              <linearGradient id="sb-face" x1="18%" y1="8%" x2="85%" y2="92%">
+                <stop offset="0%" stop-color="#7A4A28"/><stop offset="48%" stop-color="#3E2414"/><stop offset="100%" stop-color="#1A0E07"/>
+              </linearGradient>
+              <linearGradient id="sb-choc" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#D8924E"/><stop offset="40%" stop-color="#9A5528"/><stop offset="100%" stop-color="#4A2410"/>
+              </linearGradient>
+              <linearGradient id="sb-cart" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFF3C8"/><stop offset="100%" stop-color="#D4A03A"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="98" fill="url(#sb-rim)"/>
+            <circle cx="100" cy="100" r="88" fill="url(#sb-face)"/>
+            <circle cx="100" cy="100" r="81.5" fill="none" stroke="#E0B04A" stroke-width="2" opacity="0.55"/>
+            <path d="M54 96 L64 144 C66 153 74 159 83 159 H117 C126 159 134 153 136 144 L146 96 Z" fill="url(#sb-cart)" stroke="#9A6B18" stroke-width="1.5"/>
+            <path d="M68 96 C68 68 132 68 132 96" fill="none" stroke="url(#sb-cart)" stroke-width="8" stroke-linecap="round"/>
+            <rect x="75" y="50" width="50" height="44" rx="5" fill="url(#sb-choc)" stroke="#2E1608" stroke-width="1.2"/>
+            <line x1="91.5" y1="52" x2="91.5" y2="92" stroke="#2E1608" stroke-width="1.5" opacity="0.75"/>
+            <line x1="108.5" y1="52" x2="108.5" y2="92" stroke="#2E1608" stroke-width="1.5" opacity="0.75"/>
+            <line x1="77" y1="67" x2="123" y2="67" stroke="#2E1608" stroke-width="1.5" opacity="0.75"/>
+          </svg>
+        </span>
+        <div>
+          <div class="brand-name" id="storeName">
+            Chocolate market
+            <span class="brand-owner">Фаррухжон</span>
+          </div>
+          <div class="brand-sub" id="userBadge">—</div>
+        </div>
+      </div>
+      <nav class="nav" id="mainNav">
+        <button class="nav-btn active" data-page="dashboard" data-roles="owner,seller">
+          <span class="nav-icon">📊</span> Главная
+        </button>
+        <button class="nav-btn" data-page="sales" data-roles="owner,seller">
+          <span class="nav-icon">🛒</span> Продажи
+        </button>
+        <button class="nav-btn" data-page="orders" data-roles="owner,seller">
+          <span class="nav-icon">📋</span> Заказчики
+        </button>
+        <button class="nav-btn" data-page="products" data-roles="owner,seller">
+          <span class="nav-icon">📦</span> Товары
+        </button>
+        <button class="nav-btn" data-page="purchases" data-roles="owner">
+          <span class="nav-icon">📥</span> Закупки
+        </button>
+        <button class="nav-btn" data-page="suppliers" data-roles="owner">
+          <span class="nav-icon">🚚</span> Поставщики
+        </button>
+        <button class="nav-btn" data-page="customers" data-roles="owner,seller">
+          <span class="nav-icon">💳</span> Долги клиентов
+        </button>
+        <button class="nav-btn" data-page="reports" data-roles="owner">
+          <span class="nav-icon">📈</span> Отчёты
+        </button>
+        <button class="nav-btn" data-page="print" data-roles="owner,seller">
+          <span class="nav-icon">🖨️</span> Печать
+        </button>
+        <button class="nav-btn" data-page="users" data-roles="owner">
+          <span class="nav-icon">🔐</span> Пользователи
+        </button>
+        <button class="nav-btn" data-page="settings" data-roles="owner">
+          <span class="nav-icon">⚙️</span> Настройки
+        </button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="clock" id="clock"></div>
+        <button class="btn btn-ghost btn-sm btn-block" id="btnLogout" style="margin-top:8px">Выйти</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <!-- DASHBOARD -->
+      <section id="page-dashboard" class="page active">
+        <header class="page-header row">
+          <div>
+            <h1>Главная</h1>
+            <p class="muted">Chocolate market · Фаррухжон · все суммы в сомони (смн)</p>
+          </div>
+          <div class="row gap">
+            <button class="btn btn-primary" type="button" id="btnDashSales">→ Продажи</button>
+            <button class="btn btn-ghost" type="button" id="btnDashProducts">→ Товары</button>
+            <button class="btn btn-ghost" type="button" id="btnDashAddProduct">+ Добавить товар</button>
+          </div>
+        </header>
+
+        <!-- Сводка по магазину -->
+        <div class="card dash-summary-card">
+          <h2 class="dash-block-title">Сводка по магазину</h2>
+          <div class="stats-grid">
+            <div class="stat-card accent">
+              <div class="stat-label">Выручка сегодня</div>
+              <div class="stat-value" id="statTodayRevenue">0 смн</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Чеков сегодня</div>
+              <div class="stat-value" id="statTodaySales">0</div>
+            </div>
+            <div class="stat-card good">
+              <div class="stat-label">Общая сумма продаж</div>
+              <div class="stat-value" id="statTotalSales">0 смн</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Сумма закупок</div>
+              <div class="stat-value" id="statPaidSuppliers">0 смн</div>
+            </div>
+            <div class="stat-card accent">
+              <div class="stat-label">Остаток денежных средств</div>
+              <div class="stat-value" id="statCashBalance">0 смн</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Остаток товаров на складе</div>
+              <div class="stat-value" id="statStockBoxes">0 кор.</div>
+              <div class="stat-sub" id="statStockValue">0 смн</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Закупки / расходы -->
+        <div class="card dash-block">
+          <div class="row page-header" style="margin-bottom:12px">
+            <h2 class="dash-block-title" style="margin:0">Закупки</h2>
+            <button class="btn btn-ghost btn-sm" type="button" id="btnDashPurchases">→ Закупки</button>
+          </div>
+          <p class="muted small" style="margin-bottom:10px">Расходы (свободный ввод, без привязки к поставщикам)</p>
+          <div class="table-wrap">
+            <table class="table" id="dashSuppliersTable">
+              <thead>
+                <tr>
+                  <th>Фирма / товары</th>
+                  <th>Дата</th>
+                  <th>Коробок</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Заказчики — ждут забора -->
+        <div class="card dash-block">
+          <div class="row page-header" style="margin-bottom:12px">
+            <h2 class="dash-block-title" style="margin:0">Заказчики (ждут товар)</h2>
+            <button class="btn btn-ghost btn-sm" type="button" id="btnDashOrders">→ Заказчики</button>
+          </div>
+          <p class="muted small" style="margin-bottom:10px">
+            Кто заказал и сказал: «завтра приду, заберу свой товар»
+          </p>
+          <div class="table-wrap">
+            <table class="table" id="dashOrdersTable">
+              <thead>
+                <tr>
+                  <th>Имя</th>
+                  <th>Когда заберёт</th>
+                  <th>Товар</th>
+                  <th>Сумма</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Долги клиентов -->
+        <div class="card dash-block">
+          <div class="row page-header" style="margin-bottom:12px">
+            <h2 class="dash-block-title" style="margin:0">Долги клиентов</h2>
+            <button class="btn btn-ghost btn-sm" type="button" id="btnDashCustomers">→ Долги клиентов</button>
+          </div>
+          <p class="muted small" style="margin-bottom:10px">
+            Пример: покупка 6700 смн · оплачено 5000 смн · осталось 1700 смн
+          </p>
+          <div class="table-wrap">
+            <table class="table" id="dashDebtsTable">
+              <thead>
+                <tr>
+                  <th>ФИО клиента</th>
+                  <th>Общая сумма покупки</th>
+                  <th>Оплаченная сумма</th>
+                  <th>Остаток долга</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>Последние продажи</h2>
+            <div id="recentSales" class="list"></div>
+          </div>
+          <div class="card">
+            <h2>Мало на складе</h2>
+            <div id="lowStockList" class="list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SALES -->
+      <section id="page-sales" class="page">
+        <!-- Список / история -->
+        <div id="salesHomeView">
+          <header class="page-header sales-home-header">
+            <div>
+              <h1>Продажи</h1>
+              <p class="muted">Быстрое оформление чеков · суммы в сомони (смн)</p>
+            </div>
+            <div class="row gap" style="flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost" id="btnExportSalesExcel" title="Скачать отчёт Excel">
+                ↓ Excel
+              </button>
+              <button type="button" class="btn btn-primary btn-new-sale" id="btnNewSale">
+                + Новая продажа
+              </button>
+            </div>
+          </header>
+
+          <div class="stats-grid compact" id="salesStats">
+            <div class="stat-card accent">
+              <div class="stat-label">Выручка за период</div>
+              <div class="stat-value" id="salesStatRevenue">0 смн</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Чеков</div>
+              <div class="stat-value" id="salesStatCount">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Средний чек</div>
+              <div class="stat-value" id="salesStatAvg">0 смн</div>
+            </div>
+            <div class="stat-card warn">
+              <div class="stat-label">В долг</div>
+              <div class="stat-value" id="salesStatCredit">0 смн</div>
+            </div>
+            <div class="stat-card good owner-only">
+              <div class="stat-label">Прибыль</div>
+              <div class="stat-value" id="salesStatProfit">0 смн</div>
+            </div>
+          </div>
+
+          <div class="filters row gap sales-filters">
+            <input type="search" id="salesSearch" placeholder="Поиск: № чека, клиент, товар, продавец..." />
+            <input type="date" id="salesDateFrom" title="С даты" />
+            <input type="date" id="salesDateTo" title="По дату" />
+            <select id="salesTypeFilter" title="Тип оплаты">
+              <option value="all">Все оплаты</option>
+              <option value="cash">Оплачено</option>
+              <option value="credit">С долгом</option>
+              <option value="voided">Отменённые</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" type="button" id="btnSalesToday">Сегодня</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="btnSalesWeek">7 дней</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="btnSalesAll">Всё</button>
+            <button class="btn btn-ghost" type="button" id="btnFilterSales">Показать</button>
+          </div>
+
+          <div class="card table-wrap">
+            <table class="table" id="salesTable">
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>Дата</th>
+                  <th>Имя клиента</th>
+                  <th>Продавец</th>
+                  <th>Товары</th>
+                  <th>Оплата</th>
+                  <th>Оплачено</th>
+                  <th>Сумма</th>
+                  <th class="owner-only">Прибыль</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Форма новой продажи -->
+        <div id="salesFormView" hidden>
+          <header class="page-header row">
+            <div class="row gap" style="align-items:center">
+              <button type="button" class="btn btn-ghost" id="btnBackSalesHome">← Назад</button>
+              <div>
+                <h1>Новая продажа</h1>
+                <p class="muted">Свободный ввод · без привязки к каталогу</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="card sale-form-card">
+            <label class="sale-date-label">Дата продажи
+              <input type="date" id="saleFormDate" required />
+            </label>
+
+            <h2 class="dash-block-title" style="margin-top:8px">Позиции</h2>
+            <p class="muted small" style="margin-bottom:10px">
+              Пишите название товара вручную — <strong>без привязки к каталогу «Товары»</strong>.
+              Формула: <strong>коробки × вес (кг) × цена за 1 кг</strong> (3 × 6 × 25 = 450 смн).
+            </p>
+            <div class="table-wrap sale-lines-wrap">
+              <table class="table sale-lines-table" id="saleLinesTable">
+                <thead>
+                  <tr>
+                    <th style="min-width:200px">Название товара</th>
+                    <th style="width:100px">Коробки</th>
+                    <th style="width:150px">Вес 1 коробки (кг)</th>
+                    <th style="width:140px">Цена за 1 кг (смн)</th>
+                    <th style="width:150px">Итого по товару</th>
+                    <th style="width:56px"></th>
+                  </tr>
+                </thead>
+                <tbody id="saleLinesBody"></tbody>
+              </table>
+            </div>
+            <button type="button" class="btn btn-ghost btn-add-line" id="btnAddSaleLine">+ Добавить товар</button>
+
+            <!-- ИТОГО: всегда связано с позициями -->
+            <div class="itogo-panel" id="itogoPanel">
+              <div class="itogo-panel-head">
+                <h2 class="itogo-title">Итого по заказу</h2>
+                <div class="itogo-grand" id="cartTotal">0 смн</div>
+              </div>
+              <div class="itogo-grid">
+                <div class="itogo-stat">
+                  <span class="itogo-label">Товаров (позиций)</span>
+                  <strong id="cartTotalProducts">0</strong>
+                </div>
+                <div class="itogo-stat">
+                  <span class="itogo-label">Коробок всего</span>
+                  <strong id="cartTotalQty">0</strong>
+                </div>
+                <div class="itogo-stat">
+                  <span class="itogo-label">Сумма заказа</span>
+                  <strong id="cartTotalCopy" class="itogo-sum-accent">0 смн</strong>
+                </div>
+              </div>
+
+              <div class="itogo-pay-row">
+                <label class="compact-label" style="margin:0;flex:1">Имя клиента
+                  <div class="client-name-wrap">
+                    <input
+                      type="text"
+                      id="posCustomerName"
+                      class="client-name-input"
+                      placeholder="Али, Саид, Фаридун…"
+                      autocomplete="off"
+                      list="customerNameList"
+                    />
+                    <datalist id="customerNameList"></datalist>
+                    <div class="smart-search-dropdown client-name-dropdown" id="clientNameDropdown" hidden></div>
+                  </div>
+                </label>
+                <label class="compact-label paid-label" style="margin:0;flex:1">Получено от клиента (смн)
+                  <div class="paid-row">
+                    <input type="number" id="posPaidAmount" min="0" step="0.01" value="0" placeholder="0" />
+                    <button type="button" class="btn btn-ghost btn-sm" id="btnPayFull" title="Внести всю сумму">Всё</button>
+                  </div>
+                </label>
+              </div>
+              <p class="muted small" id="cartClientHint" style="margin:8px 0 0">При долге имя клиента обязательно.</p>
+
+              <div class="itogo-grid itogo-grid-money">
+                <div class="itogo-stat">
+                  <span class="itogo-label">Сдача</span>
+                  <strong id="cartChange" class="remainder-ok">0 смн</strong>
+                </div>
+                <div class="itogo-stat">
+                  <span class="itogo-label">Остаток долга</span>
+                  <strong id="cartRemainder" class="remainder-ok">0 смн</strong>
+                </div>
+              </div>
+
+              <div class="cart-actions itogo-actions">
+                <button type="button" class="btn btn-ghost" id="btnClearCart">Очистить</button>
+                <button type="button" class="btn btn-primary btn-lg" id="btnCheckout">Оформить продажу</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRODUCTS: companies → product list -->
+      <section id="page-products" class="page">
+        <!-- View 1: company cards -->
+        <div id="productsCompaniesView">
+          <header class="page-header row">
+            <div>
+              <h1>Товары</h1>
+              <p class="muted">Выберите компанию (бренд) — откроется каталог товаров</p>
+            </div>
+            <div class="row gap">
+              <button class="btn btn-primary" id="btnAddProduct" type="button">+ Добавить товар</button>
+            </div>
+          </header>
+          <div class="search-bar">
+            <input type="search" id="companySearch" placeholder="Поиск компании..." />
+          </div>
+          <div id="companiesGrid" class="companies-grid"></div>
+        </div>
+
+        <!-- View 2: products of one company -->
+        <div id="productsCompanyView" hidden>
+          <header class="page-header row">
+            <div class="row gap" style="align-items:center">
+              <button class="btn btn-ghost" id="btnBackCompanies" type="button">← Все компании</button>
+              <div>
+                <h1 id="companyViewTitle">Компания</h1>
+                <p class="muted" id="companyViewSub">Каталог и склад · цены в сомони</p>
+              </div>
+            </div>
+            <div class="row gap">
+              <button class="btn btn-ghost owner-only" id="btnPrintSelectedTags" type="button">Ценники</button>
+              <button class="btn btn-primary" id="btnAddProductInCompany" type="button">+ Добавить товар</button>
+            </div>
+          </header>
+          <div class="search-bar">
+            <input type="search" id="productSearch" placeholder="Поиск товара по названию..." />
+          </div>
+          <p class="muted small" style="margin-bottom:10px">
+            Здесь только учёт склада. Оформление чека — в разделе <strong>«Продажи»</strong>.
+          </p>
+          <div class="card table-wrap">
+            <table class="table" id="productsTable">
+              <thead>
+                <tr>
+                  <th class="owner-only"><input type="checkbox" id="checkAllProducts" title="Все" /></th>
+                  <th>Название товара</th>
+                  <th>На складе</th>
+                  <th>Вес 1 коробки</th>
+                  <th>Цена 1 коробки</th>
+                  <th>Управление</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PURCHASES -->
+      <section id="page-purchases" class="page">
+        <!-- Список закупок -->
+        <div id="purchasesHomeView">
+          <header class="page-header sales-home-header">
+            <div>
+              <h1>Закупки</h1>
+              <p class="muted">Учёт расходов · пишите вручную · без поставщиков</p>
+            </div>
+            <div class="row gap" style="flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost" id="btnExportPurchasesExcel" title="Скачать отчёт Excel">
+                ↓ Excel
+              </button>
+              <button type="button" class="btn btn-primary btn-new-sale" id="btnAddPurchase">
+                + Новая закупка
+              </button>
+            </div>
+          </header>
+
+          <div class="stats-grid compact" id="purchasesStats">
+            <div class="stat-card accent">
+              <div class="stat-label">Всего закупок</div>
+              <div class="stat-value" id="purStatCount">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Сумма всего</div>
+              <div class="stat-value" id="purStatTotal">0 смн</div>
+            </div>
+            <div class="stat-card warn">
+              <div class="stat-label">Сумма за месяц</div>
+              <div class="stat-value" id="purStatMonth">0 смн</div>
+            </div>
+          </div>
+
+          <div class="card table-wrap">
+            <table class="table" id="purchasesTable">
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>Дата</th>
+                  <th>Фирма / товары</th>
+                  <th>Позиций</th>
+                  <th>Коробок</th>
+                  <th>Сумма</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Форма новой закупки (полный экран) -->
+        <div id="purchasesFormView" hidden>
+          <header class="page-header row">
+            <div class="row gap" style="align-items:center">
+              <button type="button" class="btn btn-ghost" id="btnBackPurchasesHome">← Назад</button>
+              <div>
+                <h1>Новая закупка</h1>
+                <p class="muted">Только дата, фирма и товары — всё вручную</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="card sale-form-card">
+            <!-- 1. Дата -->
+            <label class="sale-date-label">Дата
+              <input type="date" id="purchaseDate" required />
+            </label>
+
+            <!-- 2. Имя фирмы — пишет сам продавец -->
+            <label class="sale-date-label" style="max-width:480px;display:block;margin-top:14px">
+              Имя фирмы
+              <input
+                type="text"
+                id="purchaseFirmName"
+                class="client-name-input"
+                placeholder="Продавец пишет сам (напр. Roshen, Konti…)"
+                autocomplete="off"
+              />
+            </label>
+
+            <!-- 3. Товары: имя | коробки | вес | цена | сумма -->
+            <h2 class="dash-block-title" style="margin-top:20px">Товары</h2>
+            <div class="table-wrap sale-lines-wrap">
+              <table class="table sale-lines-table" id="purchaseFreeTable">
+                <thead>
+                  <tr>
+                    <th style="min-width:200px">Имя товара</th>
+                    <th style="width:130px">Сколько коробок пришло</th>
+                    <th style="width:120px">Товар сколько весит (кг)</th>
+                    <th style="width:120px">Сколько стоит (смн/кг)</th>
+                    <th style="width:130px">Сумма</th>
+                    <th style="width:56px"></th>
+                  </tr>
+                </thead>
+                <tbody id="purchaseLines"></tbody>
+              </table>
+            </div>
+            <button type="button" class="btn btn-ghost btn-add-line" id="btnAddPurchaseLine">+ Добавить товар</button>
+
+            <div class="itogo-panel" id="purchaseItogoPanel" style="margin-top:18px">
+              <div class="itogo-panel-head">
+                <h2 class="itogo-title">Итого — всё сколько стало</h2>
+                <div class="itogo-grand" id="purchaseTotal">0 смн</div>
+              </div>
+              <div class="itogo-grid">
+                <div class="itogo-stat">
+                  <span class="itogo-label">Фирма</span>
+                  <strong id="purchaseStatFirm">—</strong>
+                </div>
+                <div class="itogo-stat">
+                  <span class="itogo-label">Позиций</span>
+                  <strong id="purchaseStatLines">0</strong>
+                </div>
+                <div class="itogo-stat">
+                  <span class="itogo-label">Коробок всего</span>
+                  <strong id="purchaseStatQty">0</strong>
+                </div>
+                <div class="itogo-stat">
+                  <span class="itogo-label">Сумма закупки</span>
+                  <strong id="purchaseStatMoney">0 смн</strong>
+                </div>
+              </div>
+              <div class="cart-actions itogo-actions">
+                <button type="button" class="btn btn-ghost" id="btnClearPurchase">Очистить</button>
+                <button type="button" class="btn btn-primary btn-lg" id="btnSavePurchase">Сохранить закупку</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUPPLIERS -->
+      <section id="page-suppliers" class="page">
+        <header class="page-header row">
+          <div>
+            <h1>Поставщики</h1>
+            <p class="muted">База поставщиков</p>
+          </div>
+          <button class="btn btn-primary" id="btnAddSupplier">+ Поставщик</button>
+        </header>
+        <div class="card table-wrap">
+          <table class="table" id="suppliersTable">
+            <thead>
+              <tr>
+                <th>Название</th>
+                <th>Телефон</th>
+                <th>Контакт</th>
+                <th>Заметок</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ORDERS / ЗАКАЗЧИКИ -->
+      <section id="page-orders" class="page">
+        <div id="ordersHomeView">
+          <header class="page-header sales-home-header">
+            <div>
+              <h1>Заказчики</h1>
+              <p class="muted">Заказал и придёт позже · частичная оплата → долг в «Долги клиентов»</p>
+            </div>
+            <div class="row gap" style="flex-wrap:wrap">
+              <button type="button" class="btn btn-ghost" id="btnExportOrdersExcel" title="Скачать отчёт Excel">
+                ↓ Excel
+              </button>
+              <button type="button" class="btn btn-primary btn-new-sale" id="btnNewOrder">
+                + Новый заказ
+              </button>
+            </div>
+          </header>
+
+          <div class="stats-grid compact" id="ordersStats">
+            <div class="stat-card warn">
+              <div class="stat-label">Ждут забора</div>
+              <div class="stat-value" id="ordStatWaiting">0</div>
+            </div>
+            <div class="stat-card accent">
+              <div class="stat-label">Заберут сегодня</div>
+              <div class="stat-value" id="ordStatToday">0</div>
+            </div>
+            <div class="stat-card good">
+              <div class="stat-label">Уже забрали</div>
+              <div class="stat-value" id="ordStatDone">0</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Сумма ожидающих</div>
+              <div class="stat-value" id="ordStatMoney">0 смн</div>
+            </div>
+          </div>
+
+          <div class="filters row gap sales-filters">
+            <input type="search" id="ordersSearch" placeholder="Поиск: имя, телефон, товар..." />
+            <select id="ordersStatusFilter">
+              <option value="waiting">Ждут забора</option>
+              <option value="done">Забрали</option>
+              <option value="cancelled">Отменённые</option>
+              <option value="all">Все</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" type="button" id="btnOrdersTodayPickup">Забор сегодня</button>
+            <button class="btn btn-ghost" type="button" id="btnFilterOrders">Показать</button>
+          </div>
+
+          <div class="card table-wrap">
+            <table class="table" id="ordersTable">
+              <thead>
+                <tr>
+                  <th>№</th>
+                  <th>Заказчик</th>
+                  <th>Телефон</th>
+                  <th>Когда заберёт</th>
+                  <th>Товары</th>
+                  <th>Сумма</th>
+                  <th>Оплатил</th>
+                  <th>Долг</th>
+                  <th>Статус</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Форма нового заказа -->
+        <div id="ordersFormView" hidden>
+          <header class="page-header row">
+            <div class="row gap" style="align-items:center">
+              <button type="button" class="btn btn-ghost" id="btnBackOrdersHome">← Назад</button>
+              <div>
+                <h1>Новый заказ</h1>
+                <p class="muted">Заказчик оставляет товар — придёт забрать позже</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="card sale-form-card">
+            <div class="row gap" style="flex-wrap:wrap;align-items:flex-end">
+              <label class="sale-date-label" style="flex:1;min-width:200px">Имя заказчика
+                <input type="text" id="orderCustomerName" class="client-name-input"
+                  placeholder="Кто заказал (например: Али)" autocomplete="off" />
+              </label>
+              <label class="sale-date-label" style="flex:1;min-width:160px">Телефон
+                <input type="tel" id="orderPhone" placeholder="+992 …" autocomplete="off" />
+              </label>
+              <label class="sale-date-label">Дата заказа
+                <input type="date" id="orderDate" required />
+              </label>
+              <label class="sale-date-label">Когда заберёт
+                <input type="date" id="orderPickupDate" required />
+              </label>
+            </div>
+            <label class="sale-date-label" style="display:block;margin-top:12px;max-width:100%">
+              Примечание
+              <input type="text" id="orderNote" placeholder="Например: завтра после 15:00" autocomplete="off" />
+            </label>
+
+            <h2 class="dash-block-title" style="margin-top:20px">Что заказал</h2>
+            <div class="table-wrap sale-lines-wrap">
+              <table class="table sale-lines-table" id="orderLinesTable">
+                <thead>
+                  <tr>
+                    <th style="min-width:200px">Имя товара</th>
+                    <th style="width:120px">Коробок</th>
+                    <th style="width:130px">Вес (кг) 1–30</th>
+                    <th style="width:120px">Цена (смн/кг)</th>
+                    <th style="width:120px">Сумма</th>
+                    <th style="width:56px"></th>
+                  </tr>
+                </thead>
+                <tbody id="orderLinesBody"></tbody>
+              </table>
+            </div>
+            <button type="button" class="btn btn-ghost btn-add-line" id="btnAddOrderLine">+ Добавить товар</button>
+
+            <div class="itogo-panel" id="orderItogoPanel" style="margin-top:18px">
+              <div class="itogo-panel-head">
+                <h2 class="itogo-title">Итого по заказу</h2>
+                <div class="itogo-grand" id="orderTotal">0 смн</div>
+              </div>
+              <div class="itogo-grid">
+                <div class="itogo-stat">
+                  <span class="itogo-label">Заказчик</span>
+                  <strong id="orderStatName">—</strong>
+                </div>
+                <div class="itogo-stat">
+                  <span class="itogo-label">Заберёт</span>
+                  <strong id="orderStatPickup">—</strong>
+                </div>
+                <div class="itogo-stat">
+                  <span class="itogo-label">Позиций</span>
+                  <strong id="orderStatLines">0</strong>
+                </div>
+                <div class="itogo-stat">
+                  <span class="itogo-label">Коробок</span>
+                  <strong id="orderStatQty">0</strong>
+                </div>
+                <div class="itogo-stat">
+                  <span class="itogo-label">Оплатил сейчас</span>
+                  <strong id="orderStatPaid">0 смн</strong>
+                </div>
+                <div class="itogo-stat">
+                  <span class="itogo-label">Долг → клиенты</span>
+                  <strong id="orderStatDebt">0 смн</strong>
+                </div>
+              </div>
+              <label class="sale-date-label" style="margin-top:12px;max-width:220px">
+                Уже оплатил (смн)
+                <input type="number" id="orderPaid" min="0" step="0.01" placeholder="0" value="" />
+              </label>
+              <p class="muted small" id="orderDebtHint" hidden style="margin-top:8px"></p>
+              <div class="cart-actions itogo-actions">
+                <button type="button" class="btn btn-ghost" id="btnClearOrder">Очистить</button>
+                <button type="button" class="btn btn-primary btn-lg" id="btnSaveOrder">Сохранить заказ</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS -->
+      <section id="page-customers" class="page">
+        <header class="page-header row">
+          <div>
+            <h1>Долги клиентов</h1>
+            <p class="muted">База клиентов, остатки долгов, оплата и история</p>
+          </div>
+          <div class="row gap" style="flex-wrap:wrap">
+            <button type="button" class="btn btn-ghost" id="btnExportCustomersExcel" title="Скачать отчёт Excel">
+              ↓ Excel
+            </button>
+            <button class="btn btn-primary" id="btnAddCustomer">+ Клиент</button>
+          </div>
+        </header>
+        <div class="search-bar">
+          <input type="search" id="customerSearch" placeholder="Поиск по имени или телефону..." />
+        </div>
+        <div class="card table-wrap">
+          <table class="table" id="customersTable">
+            <thead>
+              <tr>
+                <th>ФИО клиента</th>
+                <th>Телефон</th>
+                <th>Общая сумма покупки</th>
+                <th>Оплаченная сумма</th>
+                <th>Остаток долга</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="page-reports" class="page">
+        <header class="page-header">
+          <h1>Отчёты</h1>
+          <p class="muted">Выручка, прибыль, что продаётся лучше</p>
+        </header>
+        <div class="filters row">
+          <select id="reportPeriod">
+            <option value="today">Сегодня</option>
+            <option value="week">7 дней</option>
+            <option value="month" selected>30 дней</option>
+            <option value="all">Всё время</option>
+          </select>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card accent">
+            <div class="stat-label">Выручка</div>
+            <div class="stat-value" id="repRevenue">0 смн</div>
+          </div>
+          <div class="stat-card good">
+            <div class="stat-label">Прибыль</div>
+            <div class="stat-value" id="repProfit">0 смн</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Чеков</div>
+            <div class="stat-value" id="repCount">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Средний чек</div>
+            <div class="stat-value" id="repAvg">0 смн</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Закупки</div>
+            <div class="stat-value" id="repPurchases">0 смн</div>
+          </div>
+          <div class="stat-card warn">
+            <div class="stat-label">Долги клиентов</div>
+            <div class="stat-value" id="repDebts">0 смн</div>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Топ товаров</h2>
+          <div class="table-wrap">
+            <table class="table" id="topProductsTable">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Товар</th>
+                  <th>Продано шт.</th>
+                  <th>Выручка</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRINT -->
+      <section id="page-print" class="page">
+        <header class="page-header">
+          <h1>Печать</h1>
+          <p class="muted">Чеки, ценники, накладные</p>
+        </header>
+        <div class="grid-3">
+          <div class="card print-card">
+            <h2>🧾 Чек</h2>
+            <p class="muted">Печать чека по номеру продажи</p>
+            <label>Номер чека
+              <select id="printSaleSelect"></select>
+            </label>
+            <button class="btn btn-primary" id="btnPrintReceipt">Печать чека</button>
+          </div>
+          <div class="card print-card">
+            <h2>🏷️ Ценники</h2>
+            <p class="muted">Печать ценников выбранных товаров</p>
+            <p class="muted small">Отметьте товары в разделе «Товары» или выберите все.</p>
+            <button class="btn btn-primary" id="btnPrintTags">Печать ценников</button>
+          </div>
+          <div class="card print-card">
+            <h2>📄 Накладная</h2>
+            <p class="muted">Печать накладной закупки</p>
+            <label>Закупка
+              <select id="printPurchaseSelect"></select>
+            </label>
+            <button class="btn btn-primary" id="btnPrintInvoice">Печать накладной</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section id="page-users" class="page">
+        <header class="page-header row">
+          <div>
+            <h1>Пользователи</h1>
+            <p class="muted">Владелец и продавцы с разными правами</p>
+          </div>
+          <button class="btn btn-primary" id="btnAddUser">+ Пользователь</button>
+        </header>
+        <div class="card">
+          <div class="role-help">
+            <div><strong>Владелец</strong> — полный доступ: закупки, отчёты, настройки, пользователи, прибыль</div>
+            <div><strong>Продавец</strong> — продажи (оформление), товары, долги клиентов, печать</div>
+          </div>
+        </div>
+        <div class="card table-wrap">
+          <table class="table" id="usersTable">
+            <thead>
+              <tr>
+                <th>Имя</th>
+                <th>Логин</th>
+                <th>Роль</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="page-settings" class="page">
+        <header class="page-header">
+          <h1>Настройки</h1>
+          <p class="muted">Магазин и резервные копии</p>
+        </header>
+        <div class="card form-card">
+          <h2>Магазин</h2>
+          <label>Название
+            <input type="text" id="settingStoreName" />
+          </label>
+          <label>Валюта
+            <input type="text" id="settingCurrency" value="смн" readonly title="Только сомони (TJS)" />
+          </label>
+          <label>Адрес (для печати)
+            <input type="text" id="settingAddress" placeholder="ул. Примерная, 1" />
+          </label>
+          <label>Телефон (для печати)
+            <input type="text" id="settingPhone" />
+          </label>
+          <label>Порог «мало на складе»
+            <input type="number" id="settingLowStock" min="0" />
+          </label>
+          <button class="btn btn-primary" id="btnSaveSettings">Сохранить</button>
+        </div>
+        <div class="card form-card">
+          <h2>Данные</h2>
+          <p class="muted">Регулярно делайте копию на флешку.</p>
+          <div class="row gap">
+            <button class="btn btn-primary" id="btnExport">Экспорт JSON</button>
+            <button class="btn btn-ghost" id="btnImport">Импорт JSON</button>
+            <input type="file" id="importFile" accept=".json,application/json" hidden />
+            <button class="btn btn-ghost" id="btnDemo">Демо-данные</button>
+            <button class="btn btn-danger" id="btnReset">Очистить всё</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Product Modal -->
+  <div class="modal-backdrop" id="productModal" hidden>
+    <div class="modal">
+      <h2 id="productModalTitle">Новый товар</h2>
+      <p class="muted small" style="margin-bottom:12px">
+        Изменения сохраняются в базе автоматически после нажатия «Сохранить».
+      </p>
+      <form id="productForm">
+        <input type="hidden" id="productId" />
+        <label>Артикул <input type="text" id="productSku" required placeholder="R-001" /></label>
+        <label>Компания (бренд)
+          <input type="text" id="productCompany" list="companyList" placeholder="Roshen, Konti, Amiri, Shirin..." required />
+          <datalist id="companyList"></datalist>
+        </label>
+        <label>Название товара <input type="text" id="productName" required placeholder="Coffee Like" /></label>
+        <label>Количество коробок на складе
+          <input type="number" id="productStock" min="0" step="1" value="0" required />
+        </label>
+        <div class="row gap">
+          <label class="flex-1">Вес 1 коробки (кг)
+            <input type="number" id="productBoxWeight" min="0.1" step="0.1" value="5" required />
+          </label>
+          <label class="flex-1">Цена продажи 1 коробки (смн)
+            <input type="number" id="productPrice" min="0" step="0.01" value="0" required />
+          </label>
+        </div>
+        <label class="owner-only-field">Закупочная цена / кор. (смн)
+          <input type="number" id="productCost" min="0" step="0.01" value="0" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="productModal">Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Supplier Modal -->
+  <div class="modal-backdrop" id="supplierModal" hidden>
+    <div class="modal">
+      <h2 id="supplierModalTitle">Поставщик</h2>
+      <form id="supplierForm">
+        <input type="hidden" id="supplierId" />
+        <label>Название <input type="text" id="supplierName" required /></label>
+        <label>Телефон <input type="text" id="supplierPhone" /></label>
+        <label>Контактное лицо <input type="text" id="supplierContact" /></label>
+        <label>Заметки <textarea id="supplierNotes" rows="2"></textarea></label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="supplierModal">Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer Modal -->
+  <div class="modal-backdrop" id="customerModal" hidden>
+    <div class="modal">
+      <h2 id="customerModalTitle">Клиент</h2>
+      <form id="customerForm">
+        <input type="hidden" id="customerId" />
+        <label>Имя <input type="text" id="customerName" required /></label>
+        <label>Телефон <input type="text" id="customerPhone" /></label>
+        <label>Заметки <textarea id="customerNotes" rows="2"></textarea></label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="customerModal">Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Customer detail (debt + history) -->
+  <div class="modal-backdrop" id="customerDetailModal" hidden>
+    <div class="modal modal-lg">
+      <h2 id="customerDetailTitle">Клиент</h2>
+      <div class="stats-grid compact">
+        <div class="stat-card warn">
+          <div class="stat-label">Долг</div>
+          <div class="stat-value" id="custDetailDebt">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Покупок</div>
+          <div class="stat-value" id="custDetailCount">0</div>
+        </div>
+      </div>
+      <div class="pay-debt row gap" id="payDebtBox">
+        <input type="number" id="payDebtAmount" min="0" step="1" placeholder="Сумма оплаты долга" />
+        <button class="btn btn-primary" id="btnPayDebt">Принять оплату долга</button>
+      </div>
+      <h3 class="subhead">История покупок</h3>
+      <div id="customerHistory" class="list"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close="customerDetailModal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sale detail -->
+  <div class="modal-backdrop" id="saleModal" hidden>
+    <div class="modal">
+      <h2 id="saleModalTitle">Чек</h2>
+      <div id="saleDetail"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-danger" id="btnVoidSale" hidden>Отменить чек</button>
+        <button type="button" class="btn btn-ghost" id="btnPrintThisSale">Печать</button>
+        <button type="button" class="btn btn-ghost" data-close="saleModal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Purchase detail -->
+  <div class="modal-backdrop" id="purchaseDetailModal" hidden>
+    <div class="modal">
+      <h2>Закупка</h2>
+      <div id="purchaseDetail"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="btnPrintThisPurchase">Накладная</button>
+        <button type="button" class="btn btn-ghost" data-close="purchaseDetailModal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order detail -->
+  <div class="modal-backdrop" id="orderDetailModal" hidden>
+    <div class="modal">
+      <h2 id="orderDetailTitle">Заказ</h2>
+      <div id="orderDetail"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" id="btnOrderPickedUp" hidden>✓ Забрали</button>
+        <button type="button" class="btn btn-ghost" id="btnOrderCancel" hidden>Отменить заказ</button>
+        <button type="button" class="btn btn-ghost" data-close="orderDetailModal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Modal -->
+  <div class="modal-backdrop" id="userModal" hidden>
+    <div class="modal">
+      <h2 id="userModalTitle">Пользователь</h2>
+      <form id="userForm">
+        <input type="hidden" id="userId" />
+        <label>Имя <input type="text" id="userName" required /></label>
+        <label>Логин <input type="text" id="userLogin" required /></label>
+        <label>Пароль <input type="text" id="userPassword" placeholder="Оставьте пустым, чтобы не менять" /></label>
+        <label>Роль
+          <select id="userRole">
+            <option value="seller">Продавец</option>
+            <option value="owner">Владелец</option>
+          </select>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="userModal">Отмена</button>
+          <button type="submit" class="btn btn-primary">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Print area (hidden on screen, used for print) -->
+  <div id="printArea" class="print-area"></div>
+
+  <!-- Успешное оформление продажи -->
+  <div class="modal-backdrop" id="checkoutSuccessModal" hidden>
+    <div class="modal checkout-success-modal">
+      <div class="checkout-success-icon">✓</div>
+      <h2>Продажа оформлена</h2>
+      <div id="checkoutSuccessBody" class="checkout-success-body"></div>
+      <div class="modal-actions checkout-success-actions">
+        <button type="button" class="btn btn-primary" id="btnSuccessPrint">Печать чека</button>
+        <button type="button" class="btn btn-ghost" id="btnSuccessHistory">История чеков</button>
+        <button type="button" class="btn btn-ghost" id="btnSuccessClose" data-close="checkoutSuccessModal">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
