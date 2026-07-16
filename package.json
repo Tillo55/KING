@@ -1,0 +1,14 @@
+{
+  "name": "magazin-king",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Store management POS — static app for Render",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "echo Static site — no build needed"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

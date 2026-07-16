@@ -37,8 +37,21 @@
 ```
 Magazin/
   index.html
+  server.js       # сервер для Render
+  package.json
   css/style.css
   js/app.js
   assets/
   README.md
 ```
+
+## Deploy на Render.com
+
+1. New → **Web Service** → подключите репозиторий `Tillo55/KING`
+2. Настройки:
+   - **Runtime:** Node
+   - **Build Command:** `npm install` (или оставьте `yarn`)
+   - **Start Command:** `npm start`  ← важно, не `npm run dev` (оба работают)
+3. Create Web Service
+
+Локально: `npm start` → откройте http://localhost:3000

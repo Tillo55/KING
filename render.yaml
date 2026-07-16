@@ -1,0 +1,12 @@
+# Optional: Render Blueprint
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: magazin-king
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
